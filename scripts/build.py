@@ -102,11 +102,50 @@ BLOCKED = ['porn', 'porno', 'xxx', 'sex', 'sexy', 'nude', 'nudes', 'erotic', 'ad
   # extra for share.groupchaton.com: betting and gambling ads are not allowed next to AdSense
   'betting', 'satta', 'matka', 'casino', 'gangster',
   # dating / escort-style wording
-  'dating', 'hookup', 'hook up', 'real meet', 'meet available', 'meetup available']
+  'dating', 'hookup', 'hook up', 'real meet', 'meet available', 'meetup available',
+  # audit 3 Dec 2026: escort, adult and betting listings that slipped through (plurals, misspellings, emoji, numbers glued on)
+  'hookups', 'hook ups', 'auntys', 'auntie', 'bhabhis', 'girl service', 'girls service', 'paid girl', 'paid girls', 'service girl',
+  'escort service', 'massage girl', 'body massage', 'mms', 'viral mms', 'leaked video', 'leaked videos', 'hot episode', 'hot episodes',
+  'hot web series', 'hot webseries', 'only 18', 'only18', '18 plus', 'adults only', 'nsfw', 'sexual', 'sexuality', 'sexualite', 'sexting',
+  'xnxx', 'xvideos', 'chudai', 'antarvasna', 'kamukta', 'sex kahani', 'nude video', 'nude videos',
+  'bet', 'bets', 'bettor', 'betpro', 'betfuse', 'bet365', '1xbet', 'betway', 'betexch', 'value bet', 'betting tips', 'betting id',
+  'cricket id', 'fixed match', 'fixed matches', 'correct score', 'correct scores', 'teen patti', 'rummy', 'aviator',
+  'colour prediction', 'color prediction', 'casino id', 'gambling', 'sattamatka', 'satta king', 'matka king',
+  'gf bf', 'bf gf', 'whores', 'sluts', 'shemale', 'sugar daddy', 'sugar baby', 'sugar mummy', 'boobs', 'horny', 'playboy', 'playboys', 'call boy', 'call boys']
 BLOCKED_RE = re.compile(r'(?:^|[^\w])(?:' + '|'.join(re.escape(w) for w in BLOCKED) + r')(?=$|[^\w])', re.I)
+# The same words with letters written twice or more squashed to one ("Viideeo call girll" -> "video cal girl"): spammers stretch words.
+def _squash(s): return re.sub(r'([a-z])\1+', r'\1', s)
+BLOCKED_SQ = re.compile(r'(?:^|[^\w])(?:' + '|'.join(re.escape(_squash(w.lower())) for w in BLOCKED if len(w) > 4) + r')(?=$|[^\w])')
+ADULT_18 = re.compile(r'\b(?:girls?|ladies|lady|hot|only|bhabhi|aunty|desi|sexy|nude|video|videos|chat|stickers?)\s*18\b|🔞|\b18\s*\+|\+\s*18\b')
+ESCORTISH = re.compile(r'\bpaid(?: \w+){0,2} girls?\b|\bgirls? service\b|\bservice girls?\b|\bgirls? (?:for|on) (?:rent|night|paid)\b')
+NEGATED = re.compile(r"\b(?:no|not|non|without|don'?t|never|prohibited|banned|strictly|nahi|nahin|mat|sin|prohibido)\b|ممنوع|نہیں|नहीं|मना")
+NOT_BAD = re.compile(r'\bbet dwarka\b|\bbeyt dwarka\b', re.I)   # a place in Gujarat, not betting
+# Devanagari / Gurmukhi words have joined vowel signs, so they are matched as plain text.
+BLOCKED_IN = ['सेक्स', 'सेक्सी', 'चुदाई', 'नंगी', 'रंडी', 'सट्टा', 'मटका', 'बेटिंग', 'कॉल गर्ल', 'भाभी', 'आंटी', 'ਸੈਕਸ', 'ਸੱਟਾ']
+
+def _clean(text):
+    t = unicodedata.normalize('NFKD', unicodedata.normalize('NFKC', text or '').lower())
+    t = NOT_BAD.sub(' ', ''.join(c for c in t if not unicodedata.combining(c) and c != 'ـ'))   # also Arabic stretch marks      # accents off: "sexualité" -> "sexualite"
+    return re.sub(r'(?<=[a-z])(?=\d)|(?<=\d)(?=[a-z])', ' ', t)        # "videos18" -> "videos 18"
+
+def why(text):
+    """The word that makes a name or description unfit for ads and search ('' when none). Used for flagged listings."""
+    raw = NOT_BAD.sub(' ', unicodedata.normalize('NFKC', text or ''))
+    t = _clean(text)
+    words = ' '.join(re.sub(r'[\W_]+', ' ', t).split())     # emoji, dots and underscores between words gone: "paid__girl" -> "paid girl"
+    for rx, tx in ((BLOCKED_RE, raw), (BLOCKED_RE, t), (BLOCKED_RE, words), (ESCORTISH, words)):
+        m = rx.search(tx)
+        if m: return m.group(0).strip(' -_.,:;!?|')
+    for m in ADULT_18.finditer(t):          # "18+ content not allowed" is a rule, not adult content
+        if not NEGATED.search(t[max(0, m.start() - 30):m.start()]): return m.group(0).strip()
+    m = BLOCKED_SQ.search(_squash(re.sub(r'[^\w\s+]', ' ', t)))
+    if m: return m.group(0).strip()
+    for w in BLOCKED_IN:
+        if w in raw: return w
+    return ''
 
 def blocked(text):
-    return bool(BLOCKED_RE.search(unicodedata.normalize('NFKC', text or '')))
+    return bool(why(text))
 
 SCRIPTS = [  # (first, last, language label)
   (0x0900, 0x097F, 'Hindi (Devanagari script)'), (0x0A00, 0x0A7F, 'Punjabi (Gurmukhi script)'), (0x0980, 0x09FF, 'Bengali'),
@@ -209,6 +248,8 @@ VER = hashlib.sha1((open(os.path.join(HERE, 'static', 'assets', 'share.css'), 'r
 
 def page(path, title, desc, body, *, noindex=False, ads=True, schema=None, og_image=None, gid=None, active='', crumbs_ld=None, kind_='WebPage'):
     canon = SITE + path
+    if len(desc) > 160:   # Google cuts longer descriptions: end at a whole word
+        desc = desc[:157].rsplit(' ', 1)[0].rstrip(' ,;:-–') + '…'
     if len(title) > 65 and title.endswith(' | Share by GroupChatOn'):   # long titles keep the short site name
         title = title[:-len(' by GroupChatOn')]
     img = og_image or SITE + '/brand/share-banner.png'
@@ -227,7 +268,7 @@ def page(path, title, desc, body, *, noindex=False, ads=True, schema=None, og_im
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
-<link rel="canonical" href="{E(canon)}">
+{'' if path == '/404.html' else '<link rel="canonical" href="' + E(canon) + '">'}
 {'<meta name="robots" content="noindex,follow">' if noindex else '<meta name="robots" content="index,follow,max-image-preview:large">'}
 <meta property="og:type" content="website"><meta property="og:site_name" content="Share by GroupChatOn">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{E(canon)}">
@@ -503,7 +544,7 @@ def build():
     json.dump(idx, open(os.path.join(OUT, 'data', 'index.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     write('/saved/', page('/saved/', 'Saved groups | Share by GroupChatOn', 'Groups and channels you saved on this device.',
           '<div class="ph"><h1>★ Saved</h1><p>Groups and channels you saved with the ★ button. They are kept on this device only, no account needed.</p></div><div class="grid" data-saved></div><p class="muted" data-saved-empty hidden>Nothing saved yet. Tap ★ on any listing to keep it here.</p>', noindex=True, active='saved'))
-    write('/404.html', page('/404.html', 'Page not found | Share by GroupChatOn', 'This page could not be found.',
+    write('/404.html', page('/404.html', 'Page not found | Share by GroupChatOn', 'This page could not be found. The listing may have been renamed or removed: search all WhatsApp groups and channels on Share by GroupChatOn.',
           '<div class="ph" data-404><h1>Page not found</h1><p>This listing may have been renamed or removed. <a href="/search/">Search all groups</a> or <a href="/">go home</a>.</p></div>', noindex=True))
     # renamed listings: the old /g/<old-name>-<id>/ address was a 404 for Google (404.html only moved people by script).
     # Remember every listing address ever published (read back from the live site: its sitemap and this list) and
