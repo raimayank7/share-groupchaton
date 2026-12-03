@@ -367,3 +367,22 @@ dialog.pal::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(3px)}
 }
 @media (max-width:380px){.ib.gsrc{display:none}}   /* crowded phone header: Google's own button stays in the footer */
 @media (max-width:360px){.cats{grid-template-columns:1fr}}
+
+/* Audit 3 Dec 2026 (group D) */
+/* An Auto ad Google could not fill keeps an invisible frame over the content: hide unfilled ads, and never let ad frames scroll the page sideways */
+ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}
+html{overflow-x:clip}
+/* the whole listing card opens the listing (the name alone was a 20 px tall target); the ★ button stays on top */
+.card .cl::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.card .star{position:relative;z-index:1}
+/* keyboard: show where the search box is */
+.hs:focus-within{box-shadow:0 0 0 2px var(--a2)}
+/* the floating Submit / back-to-top buttons must not cover the last lines of the page (credit, "Not affiliated") */
+.ft{padding-bottom:96px}
+/* easier to read in light mode: grey text and text links a step darker */
+html[data-theme=light]{--muted:#4B6759;--a:#0A7A3C}   /* brand green as text or under white text: 5:1 */
+.tags .new{color:#fff;background:#0A5F86;animation:none}   /* a steady badge: the pulse faded it below readable contrast */
+html[data-theme=light] .ty-group{color:#fff!important}
+.tags em,.tags a em{font-size:12px}
+html[data-theme=light] :where(p,li,small,dd,td,.note,.prose) a{color:#0B7A3D}
+.ty-channel{background:#2557D6!important}
