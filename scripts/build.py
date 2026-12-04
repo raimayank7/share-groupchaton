@@ -125,7 +125,7 @@ BLOCKED_IN = ['सेक्स', 'सेक्सी', 'चुदाई', 'न�
 
 def _clean(text):
     t = unicodedata.normalize('NFKD', unicodedata.normalize('NFKC', text or '').lower())
-    t = NOT_BAD.sub(' ', ''.join(c for c in t if not unicodedata.combining(c) and c != 'ـ'))   # also Arabic stretch marks      # accents off: "sexualité" -> "sexualite"
+    t = NOT_BAD.sub(' ', ''.join(c for c in t if not unicodedata.combining(c) and c not in 'ـ︎️⃣'))   # also Arabic stretch marks and keycap emoji parts (1️⃣ -> 1)      # accents off: "sexualité" -> "sexualite"
     return re.sub(r'(?<=[a-z])(?=\d)|(?<=\d)(?=[a-z])', ' ', t)        # "videos18" -> "videos 18"
 
 def why(text):
