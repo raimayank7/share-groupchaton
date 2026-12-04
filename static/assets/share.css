@@ -376,7 +376,8 @@ html{overflow-x:clip}
 .card .cl::after{content:"";position:absolute;inset:0;border-radius:inherit}
 .card .star{position:relative;z-index:1}
 /* keyboard: show where the search box is */
-.hs:focus-within{box-shadow:0 0 0 2px var(--a2)}
+.hs:focus-within{outline:3px solid var(--a2);outline-offset:2px}
+.search input:focus-visible{outline:3px solid var(--a2);outline-offset:2px}
 /* the floating Submit / back-to-top buttons must not cover the last lines of the page (credit, "Not affiliated") */
 .ft{padding-bottom:96px}
 /* easier to read in light mode: grey text and text links a step darker */
