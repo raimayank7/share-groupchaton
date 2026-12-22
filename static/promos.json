@@ -129,46 +129,6 @@
       "small": "Any amount helps"
     },
     {
-      "href": "https://infinity.groupchaton.com/",
-      "own": true,
-      "family": "infinity",
-      "img_icon": "https://assets.infinity.groupchaton.com/assets/brand/favicon-192.png",
-      "title": "609 free tools, no sign-up",
-      "line": "PDF, image, video, QR and WhatsApp tools that run in your browser. Your files never leave your device.",
-      "cta": "Open the free tools",
-      "small": "infinity.groupchaton.com"
-    },
-    {
-      "href": "https://novel.groupchaton.com/",
-      "own": true,
-      "family": "novels",
-      "img_icon": "https://assets.groupchaton.com/assets/brand/favicon-192.png",
-      "title": "Read Korean web novels free",
-      "line": "2,000+ proofread chapters, like Trash of the Count’s Family, with new chapters every week.",
-      "cta": "Start reading",
-      "small": "novel.groupchaton.com"
-    },
-    {
-      "href": "https://share.groupchaton.com/",
-      "own": true,
-      "family": "share",
-      "img_icon": "https://share.groupchaton.com/brand/favicon-192.png",
-      "title": "Find WhatsApp groups by topic",
-      "line": "4,000+ groups and channels, each with its own page, safety tips and a report button.",
-      "cta": "Browse groups",
-      "small": "share.groupchaton.com"
-    },
-    {
-      "href": "https://toolkit.groupchaton.com/",
-      "own": true,
-      "family": "toolkit",
-      "img_icon": "https://toolkit.groupchaton.com/brand/favicon-192.png",
-      "title": "Free Excel & Word templates for work",
-      "line": "GST invoice, stock register, attendance, salary slip and more, plus online tools that print or download in a click.",
-      "cta": "Open Toolkit",
-      "small": "toolkit.groupchaton.com"
-    },
-    {
       "href": "https://designs.niveshsahayak.in/",
       "own": true,
       "family": "designs",
@@ -179,6 +139,18 @@
       "line": "See live website designs for shops, clinics, CA firms and more. Made for your business from ₹1,000.",
       "cta": "See the designs",
       "small": "designs.niveshsahayak.in"
+    },
+    {
+      "href": "https://promo.niveshsahayak.in/",
+      "own": true,
+      "family": "promo",
+      "tag": "From Nivesh Sahayak",
+      "india": true,
+      "img_icon": "https://promo.niveshsahayak.in/icons/icon-192.png",
+      "title": "Promote your business here",
+      "line": "Put your business on cards like this one across our websites, seen by shop owners, traders and accountants. From ₹50 per 1,000 views.",
+      "cta": "See how it works",
+      "small": "promo.niveshsahayak.in"
     }
   ]
 }
