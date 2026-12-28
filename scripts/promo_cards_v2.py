@@ -116,9 +116,9 @@ body{font-family:'Plus Jakarta Sans','Segoe UI',sans-serif;color:#fff;background
 /* phone */
 .ph{position:absolute;right:58px;top:26px;width:212px;height:398px;border-radius:30px;background:#0b0b0f;padding:9px;box-shadow:0 22px 50px #000b, inset 0 0 0 2px #ffffff22}
 .sc{width:100%;height:100%;border-radius:23px;background:#f8fafc;color:#0f172a;overflow:hidden;position:relative}
-.nb{height:80px;background:linear-gradient(135deg,C1,C2);color:#fff;padding:26px 14px 0;font-weight:800;font-size:14px}
-.nb small{display:block;font-weight:600;font-size:10px;opacity:.85;margin-top:2px}
-.bal{margin:-22px 12px 0;background:#fff;border-radius:14px;padding:12px;box-shadow:0 6px 18px #0002;text-align:center}
+.nb{height:96px;background:linear-gradient(135deg,C1,C2);color:#fff;padding:28px 14px 0;font-weight:800;font-size:14px}
+.nb small{display:flex;align-items:center;font-weight:600;font-size:10.5px;opacity:.95;margin-top:4px}
+.bal{margin:-16px 12px 0;background:#fff;border-radius:14px;padding:12px;box-shadow:0 6px 18px #0002;text-align:center}
 .bal b{display:block;font-size:24px;font-weight:800;color:C1}.bal span{font-size:10.5px;color:#475569}
 .rw{display:flex;justify-content:space-between;margin:9px 14px 0;padding:9px 0 0;border-top:1px solid #e2e8f0;font-size:11.5px}
 .rw b{color:#0f172a}.rw span{color:#64748b}
@@ -182,7 +182,7 @@ def main():
         f = tmp / (cid + '.html'); f.write_text(page(x, cid), encoding='utf-8'); png = tmp / (cid + '.png')
         subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=2', '--window-size=800,450',
                         '--virtual-time-budget=5000', '--screenshot=' + str(png), f.as_uri()], check=True, capture_output=True, timeout=90)
-        Image.open(png).convert('RGB').crop((0, 0, 1600, 900)).save(OUT / (cid + '-v3.jpg'), 'JPEG', quality=84, optimize=True, progressive=True)
+        Image.open(png).convert('RGB').crop((0, 0, 1600, 900)).save(OUT / (cid + '-v4.jpg'), 'JPEG', quality=84, optimize=True, progressive=True)
         print('made', cid)
 
 if __name__ == '__main__':
