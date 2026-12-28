@@ -117,7 +117,7 @@
       // offers marked "india" show only to visitors in India (told by the device's time zone, nothing extra is fetched)
       var india = false;
       try { india = /^Asia\/(Kolkata|Calcutta)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone); } catch (e) {}
-      var list = ((P && P.promos) || []).filter(function (p) { return (india || !p.india) && p.family !== 'share'; }), every = Math.max(+P.every || 6, 4);   // never our own Share card here; one card after every 'every' listings (promos.json, owner 28 Dec: 6), never closer than 4; at most 4 in a list (below)
+      var list = ((P && P.promos) || []).filter(function (p) { return (india || !p.india) && p.family !== 'share'; }), every = Math.max(+P.every || 6, 4);   // never our own Share card here; one card after every 'every' listings (promos.json, owner 28 Dec: 6), never closer than 4, all the way down the list
       if (!list.length || promosOff) return;
       var turn = Math.floor(Math.random() * list.length), slots = [];   // each page starts on a different sponsor; a slot keeps its sponsor when the list redraws
       var DL = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>';
@@ -137,7 +137,7 @@
         $$('.promo', g).forEach(function (x) { x.remove(); });
         if (promosOff) return;
         var cards = $$('.card', g);
-        for (var i = every, n = 0; i < cards.length && n < 4; i += every, n++) cards[i - 1].insertAdjacentHTML('afterend', promo(n));   // and no more than 4 in a list
+        for (var i = every, n = 0; i < cards.length; i += every, n++) cards[i - 1].insertAdjacentHTML('afterend', promo(n));   // all the way down, also as the list grows (owner 28 Dec)
       }
       var tips = $$('.gp > section.box')[2];   // a listing's page: after "Safety tips", well away from the Join button
       if (tips) tips.insertAdjacentHTML('afterend', promo(99));
