@@ -117,7 +117,7 @@
       // offers marked "india" show only to visitors in India (told by the device's time zone, nothing extra is fetched)
       var india = false;
       try { india = /^Asia\/(Kolkata|Calcutta)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone); } catch (e) {}
-      var list = ((P && P.promos) || []).filter(function (p) { return (india || !p.india) && p.family !== 'share'; }), every = Math.max(+P.every || 6, 12);   // never our own Share card here; at most one card in 12 listings (audit 3 Dec: lists carried 23-25 cards)
+      var list = ((P && P.promos) || []).filter(function (p) { return (india || !p.india) && p.family !== 'share'; }), every = Math.max(+P.every || 6, 4);   // never our own Share card here; one card after every 'every' listings (promos.json, owner 28 Dec: 6), never closer than 4; at most 4 in a list (below)
       if (!list.length || promosOff) return;
       var turn = Math.floor(Math.random() * list.length), slots = [];   // each page starts on a different sponsor; a slot keeps its sponsor when the list redraws
       var DL = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>';
