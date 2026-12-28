@@ -17,9 +17,9 @@ D = {
    kind='phone', col=('#081a3d', '#1d4ed8', '#ff9f1c', '#1d4ed8', '#ff9f1c'),
    scr=dict(top='My earnings', big='Refer & earn', rows=[('Credit card', 'Share'), ('Savings account', 'Share'), ('Personal loan', 'Share')], btn='Start earning'),
    terms='Earnings as per BankSathi terms'),
- 'zero-balance-account': dict(brand='Zero Balance Account', head='Safe account', sub='for your daily payments',
-   pts=['Zero balance account', 'Safe & cashless payments', 'Earn 7% interest on savings*', '₹15,000+ discounts on 70+ brands', 'With your debit card'],
-   kind='phone', col=('#052e2b', '#0f766e', '#facc15', '#0f766e', '#14b8a6'),
+ 'zero-balance-account': dict(brand='Airtel Payments Bank', head='Zero Balance Account', sub='safe account for daily payments',
+   pts=['Lifetime zero balance account', 'Earn 7% interest on savings*', '₹15,000+ discounts on 70+ brands', '₹100 cashback on Myntra*', '₹150 off on your next Swiggy order*'],
+   kind='phone', col=('#2a0508', '#c8102e', '#ffd166', '#c8102e', '#ef4444'),
    scr=dict(top='Savings account', big='₹0 minimum', rows=[('Interest', '7% p.a.*'), ('Debit card offers', '70+ brands'), ('UPI payments', 'Free')], btn='Open now'),
    terms='*T&C apply'),
  'kotak-811': dict(brand='Kotak 811', head='Zero Balance Account', sub='unlimited banking',
@@ -33,9 +33,9 @@ D = {
  'hdfc-card': dict(brand='HDFC Bank', head='Reward-packed Credit Card', sub='choose the card that fits you',
    pts=['Free 1-year Amazon Prime & more*', 'Airport lounge access', 'Exciting gift voucher', 'Discounts on grocery, movies, shopping', 'Cashback on every purchase'],
    kind='card', col=('#00264d', '#004c8f', '#ed232a', '#004c8f', '#ed232a'), terms='Subject to bank approval. T&C apply'),
- 'lifetime-free-card': dict(brand='Lifetime Free Credit Card', head='Rewards on every purchase', sub='no joining fee, no annual fee',
+ 'lifetime-free-card': dict(brand='Axis Bank', head='NEO Credit Card', sub='lifetime free: no joining or annual fee',
    pts=['40% off on Zomato*', '10% off BookMyShow, Blinkit & Myntra', 'Min. 15% off at partner restaurants', 'EMI on spends above ₹2,500', 'Up to ₹300 back on first utility bill'],
-   kind='card', col=('#1e0b4b', '#6d28d9', '#fbbf24', '#4c1d95', '#a855f7'), terms='Subject to approval. T&C apply'),
+   kind='card', col=('#2b0617', '#97144d', '#fbbf24', '#7a0f3e', '#c2185b'), terms='Subject to bank approval. T&C apply'),
  'idfc-card': dict(brand='IDFC FIRST Bank', head='Lifetime Free Credit Card', sub='no fees, real rewards',
    pts=['Welcome gift voucher worth ₹500', 'Up to 75% off on movie tickets', 'Flat 25% off on restaurant bills', 'Cashback on EMI transactions', 'Complimentary airport lounge access'],
    kind='card', col=('#3b0a10', '#9c1d26', '#fbbf24', '#7f1d1d', '#e11d48'), terms='Subject to bank approval. T&C apply'),
@@ -124,7 +124,7 @@ body{font-family:'Plus Jakarta Sans','Segoe UI',sans-serif;color:#fff;background
 .rw b{color:#0f172a}.rw span{color:#64748b}
 .pb{position:absolute;left:14px;right:14px;bottom:16px;text-align:center;font-weight:800;font-size:13px;padding:10px;border-radius:12px;background:C1;color:#fff}
 .lt{display:inline-grid;place-items:center;width:54px;height:54px;border-radius:14px;background:#fff;margin-right:14px;vertical-align:middle;box-shadow:0 6px 16px #0005}
-.lt img{max-width:40px;max-height:40px}.brand{display:flex;align-items:center}
+.lt img{max-width:40px;max-height:40px}.lt.wide{width:auto;padding:0 14px}.lt.wide img{width:140px;height:37px;max-width:none;max-height:none}.brand{display:flex;align-items:center}
 .cl{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;background:#fff;margin-right:8px;vertical-align:middle}.cl img{max-width:22px;max-height:22px}
 .cc .b{display:flex;align-items:center}.cc .net{position:absolute;right:18px;bottom:12px;height:26px;background:#fff;border-radius:5px;padding:3px 6px}
 .pl{height:14px;width:14px;background:#fff;border-radius:3px;padding:1px;margin-right:4px;vertical-align:middle}
@@ -134,12 +134,20 @@ body{font-family:'Plus Jakarta Sans','Segoe UI',sans-serif;color:#fff;background
 # real logos (files from the NSBudget app's logo set: jothachil/FinAssets MIT + Simple Icons CC0); missing ones = text only
 LOGOS = Path(r'C:\ClaudeAi-git\nsbudget-auditfix\public\app\logos')
 LOGO = {'hdfc-card': 'bank-hdfc', 'idfc-card': 'bank-idfb', 'kotak-811': 'bank-kkbk', 'sbi-card': 'bank-sbin',
+        'zero-balance-account': 'bank-airp', 'lifetime-free-card': 'bank-utib',
+        'dbs-digibank': '@dbs-digibank.svg', 'equitas': '@equitas-small-finance-bank.svg', 'jio-payments-bank': '@jio-payments-bank.svg',
+        'kiwi-rupay': '@kiwi.svg', 'shriram-one': '@shriram-one.svg', 'banksathi-join': '@banksathi.png',
+        'kreditbee-upi': '@kreditbee-wide.svg', 'kreditbee-loan': '@kreditbee-wide.svg',
         'supermoney-pay3': 'app-super-money', 'supermoney-upi': 'app-super-money', 'navi-upi': 'app-navi'}
 CARDNET = {'kiwi-rupay': 'card-rupay'}
 import base64
+MINE = Path(__file__).resolve().parent / 'promo-logos'   # downloaded 28 Dec 2026, see promo-logos/SOURCES.txt
+WIDE = {'kreditbee-upi', 'kreditbee-loan'}
 def uri(name):
-    f = LOGOS / (name + '.svg')
-    return 'data:image/svg+xml;base64,' + base64.b64encode(f.read_bytes()).decode() if f.exists() else ''
+    f = MINE / name[1:] if name.startswith('@') else LOGOS / (name + '.svg')
+    if not f.exists(): raise SystemExit('logo missing: %s' % f)
+    mt = 'image/png' if f.suffix == '.png' else 'image/svg+xml'
+    return 'data:%s;base64,%s' % (mt, base64.b64encode(f.read_bytes()).decode())
 
 def esc(s): return s.replace('&', '&amp;').replace('<', '&lt;')
 
@@ -148,11 +156,13 @@ def page(x, cid=''):
     css = CSS.replace('BG1', bg1).replace('BG2', bg2).replace('AC', ac).replace('C1', c1).replace('C2', c2)
     pts = ''.join('<div><i>✓</i>%s</div>' % esc(p) for p in x['pts'])
     lg = uri(LOGO[cid]) if cid in LOGO else ''
-    tile = '<b class="lt"><img src="%s"></b>' % lg if lg else '<span></span>'
+    tile = ('<b class="lt%s"><img src="%s"></b>' % (' wide' if cid in WIDE else '', lg)) if lg else '<span></span>'
+    if cid in WIDE: lg_small = ''
+    else: lg_small = lg
     net = uri(CARDNET[cid]) if cid in CARDNET else ''
     if x['kind'] == 'card':
         tier = 'Platinum' if 'Kiwi' not in x['brand'] else 'RuPay'
-        bl = ('<span class="cl"><img src="%s"></span>%s' % (lg, esc(x['brand']))) if lg else esc(x['brand'])
+        bl = ('<span class="cl"><img src="%s"></span>%s' % (lg_small, esc(x['brand']))) if lg_small else esc(x['brand'])
         tr = ('<img class="net" src="%s">' % net) if net else '<div class="tier">%s</div>' % tier
         art = ('<div class="cc2"></div><div class="cc"><div class="b">%s</div><div class="wv">))))</div><div class="chip"></div>'
                '<div class="num">4321 •••• •••• 2026</div><div class="nm">YOUR NAME</div>%s</div>') % (bl, tr)
@@ -160,11 +170,11 @@ def page(x, cid=''):
         s = x['scr']
         rows = ''.join('<div class="rw"><span>%s</span><b>%s</b></div>' % (esc(a), esc(b)) for a, b in s['rows'])
         art = ('<div class="ph"><div class="sc"><div class="notch"></div><div class="nb">%s<small>%s</small></div><div class="bal"><b>%s</b><span>%s</span></div>%s'
-               '<div class="pb">%s</div></div></div>') % (esc(s['top']), (('<img class="pl" src="%s">' % lg) if lg else '') + esc(x['brand']), esc(s['big']), esc(s.get('sub2', x['sub'])), rows, esc(s['btn']))
+               '<div class="pb">%s</div></div></div>') % (esc(s['top']), (('<img class="pl" src="%s">' % lg_small) if lg_small else '') + esc(x['brand']), esc(s['big']), esc(s.get('sub2', x['sub'])), rows, esc(s['btn']))
     cls = 'k-' + x['kind'] + (' long' if len(x['head']) > 18 else '')
     return ('<!doctype html><html><head><meta charset="utf-8"><style>%s</style></head><body class="' + cls + '"><div class="pat"></div><div class="glow"></div>'
-            '<div class="l"><div class="brand">' + tile + '%s</div><div class="head">%s</div><div class="sub">%s</div><div class="pts">%s</div></div>%s'
-            '<div class="terms">%s</div></body></html>') % (css, esc(x['brand']), esc(x['head']), esc(x['sub']), pts, art, esc(x['terms']))
+            '<div class="l"><div class="brand">' + tile + ('' if cid in WIDE else '%s') + '</div><div class="head">%s</div><div class="sub">%s</div><div class="pts">%s</div></div>%s'
+            '<div class="terms">%s</div></body></html>') % ((css,) + (() if cid in WIDE else (esc(x['brand']),)) + (esc(x['head']), esc(x['sub']), pts, art, esc(x['terms'])))
 
 def main():
     tmp = Path(tempfile.mkdtemp(prefix='promo2-'))
@@ -172,7 +182,7 @@ def main():
         f = tmp / (cid + '.html'); f.write_text(page(x, cid), encoding='utf-8'); png = tmp / (cid + '.png')
         subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=2', '--window-size=800,450',
                         '--virtual-time-budget=5000', '--screenshot=' + str(png), f.as_uri()], check=True, capture_output=True, timeout=90)
-        Image.open(png).convert('RGB').crop((0, 0, 1600, 900)).save(OUT / (cid + '-v2.jpg'), 'JPEG', quality=84, optimize=True, progressive=True)
+        Image.open(png).convert('RGB').crop((0, 0, 1600, 900)).save(OUT / (cid + '-v3.jpg'), 'JPEG', quality=84, optimize=True, progressive=True)
         print('made', cid)
 
 if __name__ == '__main__':

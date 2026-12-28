@@ -1,0 +1,5 @@
+Logos used on the sponsor card pictures (28 Dec 2026, owner OK to download). They only name the brand whose offer the card shows.
+dbs-digibank.svg, equitas-small-finance-bank.svg, jio-payments-bank.svg, kiwi.svg, shriram-one.svg: github.com/jothachil/FinAssets public/upi/svg (MIT licence; the logos themselves are trademarks of their owners)
+kreditbee-wide.svg: kb-serve-img.gumlet.io/krazybee/kreditbee_in/logo_horizontal_BNqOuZWg_.svg (the logo on www.kreditbee.in)
+banksathi.png: banksathi.com/apple-icon-180x180.png (the site's own app icon)
+Others (HDFC, IDFC FIRST, Kotak, SBI, Airtel Payments Bank, Axis, Navi, super.money, RuPay) come from the NSBudget app's logo set.
