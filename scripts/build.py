@@ -471,10 +471,11 @@ def build():
     for g in groups: write('/g/%s/' % g['slug'], group_page(g))
 
     # home
-    cats = ''.join('<a class="cat" href="/category/%s/" style="--c:%s"><span>%s</span><b>%s</b><small>%d listing%s</small></a>' % (c, CATS[c][2], CATS[c][1], E(CATS[c][0]), len(by_cat[c]), '' if len(by_cat[c]) == 1 else 's')
-                   for c in CAT_ORDER if by_cat[c])
+    shown = {c: sum(1 for g in by_cat[c] if not g['flagged']) for c in CATS}   # flagged names are not listed, so not counted
+    cats = ''.join('<a class="cat" href="/category/%s/" style="--c:%s"><span>%s</span><b>%s</b><small>%d listing%s</small></a>' % (c, CATS[c][2], CATS[c][1], E(CATS[c][0]), shown[c], '' if shown[c] == 1 else 's')
+                   for c in CAT_ORDER if shown[c])
     n_ch = sum(g['ch'] for g in clean)   # the same listings Explore shows (flagged names left out), so the numbers match
-    n_cats = sum(1 for c in CATS if by_cat[c])
+    n_cats = sum(1 for c in CATS if shown[c])
     home = f'''<section class="hero">
 <div class="eyebrows">
 <p class="counts mono"><span><b data-count-to="{len(clean) - n_ch}">{len(clean) - n_ch:,}</b> groups</span> · <span><b data-count-to="{n_ch}">{n_ch:,}</b> channels</span> · <span><b data-count-to="{n_cats}">{n_cats}</b> categories</span></p></div>

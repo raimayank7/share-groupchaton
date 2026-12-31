@@ -368,7 +368,7 @@
       btn.disabled = true; msg.className = 'msg'; msg.textContent = 'Sending…';
       post(C.api, x).then(function (r) {
         msg.className = 'msg ' + (r && r.ok ? 'ok' : 'err'); msg.textContent = (r && r.message) || (r && r.ok ? 'Thanks! Sent.' : 'Could not send. Please try again.');
-        if (r && r.ok) { setTimeout(function () { d.close(); }, 2200); if (key === 'report') { if (r.removed) listingRemoved(); else if (r.adsOff) showReported(); } }
+        if (r && r.ok) { setTimeout(function () { d.close(); }, 2200); if (key === 'report') { if (r.removed) listingRemoved(); else if (r.adsOff) { stopPromos(); showReported(); } } }
         else btn.disabled = false;
       }).catch(function () { msg.className = 'msg err'; msg.textContent = 'Could not send. Check your connection and try again.'; btn.disabled = false; });
     };
