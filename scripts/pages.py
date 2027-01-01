@@ -4,7 +4,7 @@ PAGES = {slug: (title, h1, meta_description, inner_html)}
 build.py wraps each as <article class="prose"><h1>h1</h1>inner_html</article> at /<slug>/.
 """
 
-UPDATED = '<p class="muted">Last updated: 2 November 2026</p>'
+UPDATED = '<p class="muted">Last updated: 1 January 2027</p>'
 HELP = 'https://www.groupchaton.com/p/contact-us.html?from=share'
 CONTACT_LINK = '<a href="%s">contact form</a>' % HELP
 
@@ -54,10 +54,9 @@ ABOUT = '''
 <h2>Part of the GroupChatOn family</h2>
 <p>Share is one of several free sites run under the GroupChatOn name:</p>
 <ul>
-<li><a href="https://novel.groupchaton.com/">GroupChatOn Novels</a> - free online novels and stories to read.</li>
+<li><a href="https://novel.groupchaton.com/">GroupChatOn Novels</a> - a free reading app for Korean web novels in English, with your library and reading place saved.</li>
 <li><a href="https://infinity.groupchaton.com/">GroupChatOn Infinity</a> - hundreds of free tools that run in your browser, from calculators to text and image helpers.</li>
 <li><a href="https://help.groupchaton.com/">GroupChatOn Help</a> - step-by-step guides for WhatsApp, our sites and everyday tech questions.</li>
-<li><a href="https://app.groupchaton.com/">GroupChatOn App</a> - the installable reading app for our novels, with your library and reading place saved.</li>
 </ul>
 
 <h2>Who we are</h2>
@@ -81,6 +80,7 @@ PRIVACY = UPDATED + '''
 </ul>
 
 <h2>3. Advertising and cookies</h2>
+<p>Some pages also show cards marked <b>Sponsored</b>, which are paid promotions from other companies. The cards and their pictures are downloaded with the page; nothing about you is sent with them. If you tap a card you go to that company's website, which has its own privacy policy and may record that you came from us. We may be paid if you use their offer.</p>
 <p>Share is free because it shows ads from <b>Google AdSense</b>. Google and its partners use cookies and similar technology to show ads based on your visits to this and other websites, to limit how often you see an ad, and to measure results. Third-party vendors, including Google, use cookies to serve ads based on your prior visits.</p>
 <ul>
 <li>You can turn off personalised ads from Google at <a href="https://adssettings.google.com/">Google Ad Settings</a>.</li>
@@ -188,6 +188,7 @@ TERMS = UPDATED + '''
 <p>We may edit, re-categorise, hide or remove any listing, suggestion or vote at any time, with or without notice, if we believe it breaks these terms, is reported, is no longer working, or could harm visitors or the site. We may block links, words or visitors that are used for abuse. We are not obliged to keep any listing online, and removal does not entitle anyone to compensation.</p>
 
 <h2>6. Ads</h2>
+<p>Some pages also show cards marked <b>Sponsored</b>: paid promotions from other companies. They are not our recommendation, and the company's own terms apply.</p>
 <p>Share is supported by ads from Google AdSense. Ads are chosen by Google, not by us, and an ad next to a listing is not connected with that group. Do not click ads to earn money for anyone or ask others to do so; this breaks Google's rules. Paid placement of listings is not offered.</p>
 
 <h2>7. No warranty and limitation of liability</h2>
