@@ -29,6 +29,9 @@ D = {
  'shriram-one': {'brand': 'Shriram One', 'head': 'One app', 'sub': 'payments, rewards & finances', 'pts': ['Easy digital payments', 'Rewards on the go', 'Manage your finances in one place', 'Use referral code ba6iAd', 'Download from my link'], 'kind': 'phone', 'col': ('#071633', '#1e40af', '#fbbf24', '#1e40af', '#fbbf24'), 'scr': {'top': 'Shriram One', 'big': 'Code ba6iAd', 'sub2': 'enter while registering', 'rows': [('Payments', 'Digital'), ('Rewards', 'Yes'), ('Finances', 'One place')], 'btn': 'Download'}, 'terms': 'Referral code ba6iAd'},
  'kreditbee-upi': {'brand': 'KreditBee', 'head': 'Reward cards', 'sub': 'scratch cards on UPI payments', 'pts': ['Every UPI payment can unlock a surprise', 'Scratch card on your first payment', 'Free UPI payments', 'Pay with KreditBee UPI', 'Use my referral link'], 'kind': 'phone', 'col': ('#0a1633', '#1d4ed8', '#fb923c', '#1d4ed8', '#fb923c'), 'scr': {'top': 'Reward unlocked', 'big': 'Surprise', 'sub2': 'scratch card on UPI*', 'rows': [('Payment', 'UPI'), ('Reward card', 'Scratched'), ('Fee', 'Free')], 'btn': 'Pay & win'}, 'terms': '*Rewards vary. T&C apply'},
  'kreditbee-loan': {'brand': 'KreditBee', 'head': 'Quick personal loan', 'sub': 'when you need it', 'pts': ['Apply in the app', 'Use code KBFS9K6V', 'Benefits worth ₹75*', 'Check rates and fees first', 'Borrow only what you can repay'], 'kind': 'phone', 'col': ('#0a1633', '#1e3a8a', '#fb923c', '#1e3a8a', '#fb923c'), 'scr': {'top': 'Personal loan', 'big': 'Apply now', 'sub2': 'referral code KBFS9K6V', 'rows': [('Benefit', '₹75*'), ('Application', 'In the app'), ('Approval', 'As per checks')], 'btn': 'Check offer'}, 'terms': 'Loans subject to approval; check rates and fees'},
+ 'phonepe': {'brand': 'PhonePe', 'head': 'Pay anyone with UPI', 'sub': 'link your bank and go', 'pts': ['Link your bank account', 'Set your UPI PIN', 'Free app for Android & iPhone', 'I use it for all my payments', 'Use my referral link'], 'kind': 'phone', 'col': ('#1d0b3d', '#5f259f', '#fbbf24', '#5f259f', '#8b5cf6'), 'scr': {'top': 'Send money', 'big': 'UPI', 'sub2': 'from your bank account', 'rows': [('Step 1', 'Link your bank'), ('Step 2', 'Set UPI PIN'), ('Step 3', 'Pay')], 'btn': 'Get PhonePe'}, 'terms': 'Referral link. T&C apply'},
+ 'airtel-wifi': {'brand': 'Airtel Wi-Fi', 'head': 'Save ₹300 on Airtel Wi-Fi', 'sub': 'home broadband from Airtel', 'pts': ['Plans up to 1 Gbps', 'Home broadband connection', 'Join with my referral link', '₹300 coupon on a later bill', 'Referral offer, T&C apply'], 'kind': 'phone', 'col': ('#2a0508', '#c8102e', '#ffd166', '#c8102e', '#ef4444'), 'scr': {'top': 'Airtel Wi-Fi', 'big': '₹300 coupon', 'sub2': 'on a later bill', 'rows': [('Speed', 'up to 1 Gbps'), ('Type', 'Broadband'), ('Join', 'My link')], 'btn': 'Get Airtel Wi-Fi'}, 'terms': 'Referral offer. T&C apply'},
+ 'airtel-postpaid': {'brand': 'Airtel Postpaid', 'head': '₹300 off Airtel Postpaid', 'sub': 'postpaid without a daily data cap', 'pts': ['No daily data limit', 'Free SIM delivery', 'Join with my referral link', '₹300 coupon for joining', 'Referral offer, T&C apply'], 'kind': 'phone', 'col': ('#2a0508', '#b00e27', '#ffd166', '#b00e27', '#f97316'), 'scr': {'top': 'Airtel Postpaid', 'big': '₹300 coupon', 'sub2': 'with my link', 'rows': [('Daily data limit', 'None'), ('SIM delivery', 'Free'), ('Plan', 'Postpaid')], 'btn': 'Get Postpaid'}, 'terms': 'Referral offer. T&C apply'},
 }
 
 CSS = '''@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Mono:wght@700&display=block');
@@ -80,6 +83,7 @@ LOGO = {'hdfc-card': 'bank-hdfc', 'idfc-card': 'bank-idfb', 'kotak-811': 'bank-k
         'dbs-digibank': '@dbs-digibank.svg', 'equitas': '@equitas-small-finance-bank.svg', 'jio-payments-bank': '@jio-payments-bank.svg',
         'kiwi-rupay': '@kiwi.svg', 'shriram-one': '@shriram-one.svg', 'banksathi-join': '@banksathi.png',
         'kreditbee-upi': '@kreditbee-wide.svg', 'kreditbee-loan': '@kreditbee-wide.svg',
+        'phonepe': 'app-phonepe', 'airtel-wifi': 'si-airtel', 'airtel-postpaid': 'si-airtel',
         'supermoney-pay3': 'app-super-money', 'supermoney-upi': 'app-super-money', 'navi-upi': 'app-navi'}
 CARDNET = {'kiwi-rupay': 'card-rupay'}
 import base64
@@ -120,7 +124,9 @@ def page(x, cid=''):
 
 def main():
     tmp = Path(tempfile.mkdtemp(prefix='promo2-'))
+    only = __import__('sys').argv[1:]   # ids to remake; none = all
     for cid, x in D.items():
+        if only and cid not in only: continue
         f = tmp / (cid + '.html'); f.write_text(page(x, cid), encoding='utf-8'); png = tmp / (cid + '.png')
         subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=2', '--window-size=800,450',
                         '--virtual-time-budget=5000', '--screenshot=' + str(png), f.as_uri()], check=True, capture_output=True, timeout=90)
