@@ -584,6 +584,7 @@ def build():
     open(os.path.join(OUT, 'sitemap.xml'), 'w', encoding='utf-8').write('\n'.join(sm))
     open(os.path.join(OUT, 'robots.txt'), 'w', encoding='utf-8').write('User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n' % SITE)
     open(os.path.join(OUT, 'CNAME'), 'w').write(SITE.split('//')[1] + '\n')
+    open(os.path.join(OUT, '50d2a077f009673906e6d741594b403a.txt'), 'w').write('50d2a077f009673906e6d741594b403a')   # IndexNow key
     open(os.path.join(OUT, '.nojekyll'), 'w').write('')
     print('built %d listing pages (%d flagged, %d reported), %d categories, %d photos; data from %s' % (
         len(groups), sum(g['flagged'] for g in groups), sum(g['reported'] for g in groups), len(CAT_ORDER), sum(1 for g in groups if g['photo']), UPDATED))
